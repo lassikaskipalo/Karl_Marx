@@ -1,0 +1,270 @@
+:root {
+    --bg-color: #121214;
+    --board-border: #2c2c30;
+    --square-light: #e8ebef;
+    --square-dark: #7b819a;
+    --highlight-move: rgba(100, 255, 218, 0.4);
+    --highlight-check: rgba(255, 82, 82, 0.5);
+    --highlight-selected: rgba(255, 215, 0, 0.4);
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent-color: #64ffda;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 600px;
+}
+
+header {
+    text-align: center;
+    width: 100%;
+}
+
+h1 {
+    font-weight: 600;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    letter-spacing: -0.05em;
+    background: linear-gradient(45deg, #fff, #a0a0a0);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.game-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.turn-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.turn-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #fff;
+    transition: background-color 0.3s ease;
+}
+
+.status-message {
+    height: 1.5rem;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.board-container {
+    position: relative;
+    padding: 10px;
+    background: var(--board-border);
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.chessboard {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: 80vmin;
+    height: 80vmin;
+    max-width: 500px;
+    max-height: 500px;
+    border: 2px solid var(--board-border);
+}
+
+.square {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 6vmin;
+    /* Size of unicode pieces relative to viewport */
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+    /* Prevent content from expanding square */
+}
+
+.square.light {
+    background-color: var(--square-light);
+    color: #000;
+}
+
+.square.dark {
+    background-color: var(--square-dark);
+    color: #000;
+}
+
+/* Piece colors */
+.piece.white {
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    -webkit-text-stroke: 1px #000;
+    line-height: 1;
+    /* Prevent vertical expansion */
+}
+
+.piece.black {
+    color: #000;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+    line-height: 1;
+    /* Prevent vertical expansion */
+}
+
+/* Highlights */
+.square.selected {
+    background-color: var(--highlight-selected) !important;
+}
+
+.square.valid-move::after {
+    content: '';
+    position: absolute;
+    width: 20%;
+    height: 20%;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+}
+
+.square.valid-capture {
+    background-color: var(--highlight-move) !important;
+    /* Distinct capture color? or just move */
+    box-shadow: inset 0 0 0 4px var(--highlight-move);
+}
+
+.square.check {
+    background-color: var(--highlight-check) !important;
+}
+
+.captured-pieces {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 1rem;
+    height: 2rem;
+}
+
+.captured-area {
+    display: flex;
+    gap: 2px;
+    font-size: 1.2rem;
+}
+
+#captured-white {
+    color: #fff;
+}
+
+#captured-black {
+    color: #aaa;
+}
+
+.btn-primary {
+    background: transparent;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .chessboard {
+        width: 95vmin;
+        height: 95vmin;
+    }
+
+    .square {
+        font-size: 8vmin;
+        /* Adjusted for better fit */
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .app-container {
+        padding: 1rem;
+        gap: 1rem;
+    }
+}
+
+/* Main Menu Styles */
+.main-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.main-menu h1 {
+    font-size: 4rem;
+    margin-bottom: 3rem;
+    color: var(--accent-color);
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+.menu-buttons button {
+    padding: 1.2rem;
+    font-size: 1.2rem;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.menu-buttons button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
